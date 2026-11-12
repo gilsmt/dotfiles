@@ -52,7 +52,7 @@
   pager = less -R
 
 [push]
-  default = matching
+  default = simple
 [branch]
 	autosetuprebase = always
 

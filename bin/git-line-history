@@ -39,12 +39,32 @@ cd "$worktree" || usage_error "cannot cd into $worktree"
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || usage_error "not inside a git repository"
 
 tmpdir="${TMPDIR:-/tmp}"
-raw_log=$(mktemp "$tmpdir/git-line-history.XXXXXX")
-diff_file="$raw_log.diff"
-mv "$raw_log" "$diff_file"
+umask 077
+run_dir=$(mktemp -d "$tmpdir/git-line-history.XXXXXX")
+raw_log="$run_dir/raw"
+diff_file="$run_dir/history.diff"
+keep_output=false
 
-# Remove stale outputs from previous runs
-find "$tmpdir" -maxdepth 1 -name 'git-line-history.*.diff' -mtime +1 -delete 2>/dev/null || true
+cleanup() {
+	rm -f "$raw_log"
+	if [ "$keep_output" = false ]; then
+		rm -f "$diff_file"
+		rmdir "$run_dir"
+	fi
+}
+trap cleanup 0
+trap 'exit 1' HUP INT TERM
+
+# Remove owned stale outputs, including files from the old flat layout.
+find "$tmpdir" -maxdepth 1 -type f -user "$(id -u)" \
+	-name 'git-line-history.*' -mtime +1 -delete 2>/dev/null || true
+find "$tmpdir" -maxdepth 1 -type d -user "$(id -u)" \
+	-name 'git-line-history.*' -mtime +1 -exec sh -c '
+	for dir do
+		rm -f "$dir/raw" "$dir/history.diff"
+		rmdir "$dir" 2>/dev/null || true
+	done
+' sh {} + 2>/dev/null || true
 
 git log \
 	--no-ext-diff \
@@ -81,3 +101,6 @@ if command -v zed >/dev/null 2>&1; then
 else
 	open -a Zed "$diff_file"
 fi
+
+# Zed may read the file after its launcher exits.
+keep_output=true
