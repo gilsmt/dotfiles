@@ -14,9 +14,6 @@
 [tag]
   gpgSign = true
 
-[color]
-  ui = auto
-
 [color "diff"]
   meta = blue bold
   frag = magenta bold
@@ -51,8 +48,6 @@
 [core]
   pager = less -R
 
-[push]
-  default = simple
 [branch]
 	autosetuprebase = always
 

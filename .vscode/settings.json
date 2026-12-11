@@ -7,7 +7,6 @@
     "editor.gotoLocation.multipleTypeDefinitions": "goto",
     "editor.occurrencesHighlight": "multiFile",
     "typescript.enablePromptUseWorkspaceTsdk": true,
-    "typescript.experimental.expandableHover": true,
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "explicit",
         "source.addMissingImports": "explicit",
@@ -41,7 +40,6 @@
     "editor.scrollbar.verticalScrollbarSize": 4,
     "terminal.integrated.rightClickBehavior": "copyPaste",
     "explorer.confirmDelete": false,
-    "errorLens.enabled": true,
     "errorLens.enabledDiagnosticLevels": ["error", "info", "hint", "warning"],
     "errorLens.gutterIconsEnabled": true,
     "errorLens.removeLinebreaks": false,
@@ -94,9 +92,6 @@
         "plaintext": "html"
     },
     "typescript.preferences.importModuleSpecifier": "project-relative",
-    "eslint.options": {
-        "extensions": [".js", ".jsx", ".mdx", ".ts", ".tsx"]
-    },
     "typescript.updateImportsOnFileMove.enabled": "always",
     "workbench.colorTheme": "Tokyo Night",
     "workbench.iconTheme": "material-icon-theme",
@@ -115,7 +110,6 @@
     "crashReporting.enabled": "off",
     "gitlens.telemetry.enabled": false,
     "editor.minimap.maxColumn": 100,
-    "typescript.updateImportsOnPaste.enabled": true,
     "typescript.inlayHints.enumMemberValues.enabled": true,
     "typescript.tsserver.maxTsServerMemory": 2048,
     "typescript.format.semicolons": "insert",
@@ -141,7 +135,7 @@
     "markdown-preview-enhanced.enablePreviewZenMode": true,
     "markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
     "markdown-preview-enhanced.previewTheme": "atom-light.css",
-    "javascript.inlayHints.parameterNames.enabled": true,
+    "javascript.inlayHints.parameterNames.enabled": "all",
     "javascript.inlayHints.parameterTypes.enabled": true,
     "javascript.inlayHints.functionLikeReturnTypes.enabled": true,
     "javascript.inlayHints.propertyDeclarationTypes.enabled": true,
@@ -206,10 +200,7 @@
     },
     "window.autoDetectColorScheme": false,
     "workbench.panel.defaultLocation": "right",
-    "gitlens.views.commitDetails.files.compact": true,
-    "gitlens.views.commitDetails.files.icon": "type",
     "gitlens.views.commitDetails.files.layout": "list",
-    "gitlens.views.commitDetails.files.threshold": 5,
     "[javascriptreact]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },

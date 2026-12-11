@@ -2,25 +2,20 @@
 *.local
 *.local.*
 secrets/
-**/secrets/
-
-# npm auth token — `npm login` writes it to ~/.npmrc, keep it out of git
-.npmrc.local
-**/.npmrc.local
 
 # gh CLI OAuth token
-**/hosts.yml
+hosts.yml
 
 # agent CLI credential stores
-**/auth.json
-**/credentials.json
+auth.json
+credentials.json
 
 # opencode service password
-**/service.json
+service.json
 
 # API keys and private key material
-**/*api-key*
-**/*.pem
+*api-key*
+*.pem
 id_rsa
 id_ed25519
 

@@ -2,7 +2,7 @@
 #
 # Show the git commit history for the current line or selection in Zed.
 #
-# Reads Zed task environment variables (ZED_ROW, ZED_FILE, ZED_WORKTREE_ROOT,
+# Reads Zed task environment variables (ZED_ROW, ZED_WORKTREE_ROOT,
 # ZED_RELATIVE_FILE, ZED_SELECTED_TEXT) and writes `git log -L` output into a
 # temporary .diff file opened in Zed.
 #
@@ -15,8 +15,6 @@ usage_error() {
 	exit 1
 }
 
-file="${ZED_FILE:-}"
-[ -n "$file" ] || usage_error "ZED_FILE is not set (run from a Zed task)"
 row="${ZED_ROW:-}"
 [ -n "$row" ] || usage_error "ZED_ROW is not set (run from a Zed task)"
 worktree="${ZED_WORKTREE_ROOT:-}"
@@ -25,14 +23,10 @@ relative_file="${ZED_RELATIVE_FILE:-}"
 [ -n "$relative_file" ] || usage_error "ZED_RELATIVE_FILE is not set"
 
 # ZED_ROW is 1-indexed, matching `git log -L` line numbers.
-selection="${ZED_SELECTED_TEXT:-}"
-if [ -n "$selection" ]; then
-	line_count=$(printf '%s\n' "$selection" | grep -c '' || true)
-	start_line=$row
+end_line=$row
+if [ -n "${ZED_SELECTED_TEXT:-}" ]; then
+	line_count=$(printf '%s' "$ZED_SELECTED_TEXT" | awk 'END { print NR }')
 	end_line=$((row + line_count - 1))
-else
-	start_line=$row
-	end_line=$row
 fi
 
 cd "$worktree" || usage_error "cannot cd into $worktree"
@@ -55,9 +49,7 @@ cleanup() {
 trap cleanup 0
 trap 'exit 1' HUP INT TERM
 
-# Remove owned stale outputs, including files from the old flat layout.
-find "$tmpdir" -maxdepth 1 -type f -user "$(id -u)" \
-	-name 'git-line-history.*' -mtime +1 -delete 2>/dev/null || true
+# Remove stale outputs from previous runs.
 find "$tmpdir" -maxdepth 1 -type d -user "$(id -u)" \
 	-name 'git-line-history.*' -mtime +1 -exec sh -c '
 	for dir do
@@ -69,8 +61,8 @@ find "$tmpdir" -maxdepth 1 -type d -user "$(id -u)" \
 git log \
 	--no-ext-diff \
 	--date=format:'%Y-%m-%d %H:%M:%S' \
-	-L "$start_line,$end_line:$relative_file" \
-	>"$raw_log" 2>/dev/null || usage_error "git log failed for $start_line-$end_line of $relative_file"
+	-L "$row,$end_line:$relative_file" \
+	>"$raw_log" || usage_error "git log failed for $row-$end_line of $relative_file"
 
 # Filter diff metadata and add separators between commits
 awk '
@@ -88,11 +80,9 @@ BEGIN { in_commit = 0; has_content = 0 }
 	has_content = 1
 }
 ' "$raw_log" >"$diff_file"
-rm -f "$raw_log"
 
 if [ ! -s "$diff_file" ]; then
 	echo "git-line-history: no matching commit history found"
-	rm -f "$diff_file"
 	exit 0
 fi
 

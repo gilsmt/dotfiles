@@ -6,17 +6,11 @@
         "servers": {
             "stripe": {
                 "type": "remote",
-                "url": "https://mcp.stripe.com",
-                "headers": {
-                    "Authorization": "Bearer "
-                }
+                "url": "https://mcp.stripe.com"
             },
             "context7": {
                 "type": "remote",
-                "url": "https://mcp.context7.com/mcp",
-                "headers": {
-                    "Authorization": "Bearer "
-                }
+                "url": "https://mcp.context7.com/mcp"
             },
             "next-devtools": {
                 "type": "local",
