@@ -136,9 +136,6 @@
     "font_size": 15.0,
     "dock": "left",
   },
-  "project_panel": {
-    "dock": "right",
-  },
   "collaboration_panel": {
     "button": false,
     "dock": "left",

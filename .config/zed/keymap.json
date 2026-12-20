@@ -2,6 +2,7 @@
 //
 // For information on binding keys, see the Zed
 // documentation: https://zed.dev/docs/key-bindings
+//
 // To see the default key bindings run `zed: open default keymap`
 // from the command palette.
 [
@@ -11,7 +12,7 @@
       "shift shift": "file_finder::Toggle",
       "cmd-shift-g": "git_panel::ToggleFocus",
       "cmd-alt-h": ["task::Spawn", { "task_name": "git line history" }],
-      "cmd-b": "project_panel::ToggleFocus",
+      "cmd-b": "agent::ToggleFocus",
     },
   },
   {
