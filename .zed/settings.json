@@ -136,6 +136,9 @@
     "font_size": 15.0,
     "dock": "left",
   },
+  "project_panel": {
+    "dock": "right",
+  },
   "collaboration_panel": {
     "button": false,
     "dock": "left",
@@ -152,6 +155,10 @@
     "dark": "Material Icon Theme",
   },
   "agent": {
+    "threads_sidebar": {
+      "position": "right",
+      "default_width": 200,
+    },
     "show_turn_stats": true,
     "thinking_display": "always_collapsed",
     "single_file_review": true,
