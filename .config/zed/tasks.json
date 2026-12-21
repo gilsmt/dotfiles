@@ -1,0 +1,11 @@
+[
+	{
+		"label": "git line history",
+		"command": "$HOME/.local/bin/git-line-history",
+		"use_new_terminal": true,
+		"allow_concurrent_runs": true,
+		"hide": "on_success",
+		"show_summary": false,
+		"show_command": false
+	}
+]

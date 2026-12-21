@@ -2,7 +2,7 @@
 #
 # Show the git commit history for the current line or selection in Zed.
 #
-# Reads Zed task environment variables (ZED_ROW, ZED_WORKTREE_ROOT,
+# Reads Zed task environment variables (ZED_FILE, ZED_ROW, ZED_WORKTREE_ROOT,
 # ZED_RELATIVE_FILE, ZED_SELECTED_TEXT) and writes `git log -L` output into a
 # temporary .diff file opened in Zed.
 #
@@ -15,6 +15,8 @@ usage_error() {
 	exit 1
 }
 
+file="${ZED_FILE:-}"
+[ -n "$file" ] || usage_error "ZED_FILE is not set (run from a Zed task)"
 row="${ZED_ROW:-}"
 [ -n "$row" ] || usage_error "ZED_ROW is not set (run from a Zed task)"
 worktree="${ZED_WORKTREE_ROOT:-}"
