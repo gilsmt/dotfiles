@@ -7,10 +7,11 @@
     "editor.gotoLocation.multipleTypeDefinitions": "goto",
     "editor.occurrencesHighlight": "multiFile",
     "typescript.enablePromptUseWorkspaceTsdk": true,
+    "typescript.experimental.expandableHover": true,
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "explicit",
         "source.addMissingImports": "explicit",
-        "source.organizeImports": "explicit"
+        "source.organizeImports": "explicit",
     },
     "editor.cursorBlinking": "phase",
     "editor.defaultFormatter": "biomejs.biome",
@@ -33,13 +34,14 @@
     "editor.minimap.renderCharacters": false,
     "editor.quickSuggestions": {
         "comments": "on",
-        "strings": "on"
+        "strings": "on",
     },
     "editor.quickSuggestionsDelay": 0,
     "editor.renderControlCharacters": false,
     "editor.scrollbar.verticalScrollbarSize": 4,
     "terminal.integrated.rightClickBehavior": "copyPaste",
     "explorer.confirmDelete": false,
+    "errorLens.enabled": true,
     "errorLens.enabledDiagnosticLevels": ["error", "info", "hint", "warning"],
     "errorLens.gutterIconsEnabled": true,
     "errorLens.removeLinebreaks": false,
@@ -60,7 +62,7 @@
         "**/.next/**": true,
         "**/env/**": true,
         "**/venv/**": true,
-        "env-*": true
+        "env-*": true,
     },
     "files.readonlyInclude": {
         "**/node_modules/**": true,
@@ -68,7 +70,7 @@
         "**/bun.lock": true,
         "**/pnpm-lock.yaml": true,
         "**/yarn.lock": true,
-        "**/Cargo.lock": true
+        "**/Cargo.lock": true,
     },
     "javascript.updateImportsOnFileMove.enabled": "always",
     "prettier.printWidth": 100,
@@ -84,14 +86,17 @@
         "**/package-lock.json": true,
         "**/pnpm-lock.yaml": true,
         "**/target": true,
-        "**debug": true
+        "**debug": true,
     },
     "git.confirmNoVerifyCommit": false,
     "git.openRepositoryInParentFolders": "always",
     "tailwindCSS.includeLanguages": {
-        "plaintext": "html"
+        "plaintext": "html",
     },
     "typescript.preferences.importModuleSpecifier": "project-relative",
+    "eslint.options": {
+        "extensions": [".js", ".jsx", ".mdx", ".ts", ".tsx"],
+    },
     "typescript.updateImportsOnFileMove.enabled": "always",
     "workbench.colorTheme": "Tokyo Night",
     "workbench.iconTheme": "material-icon-theme",
@@ -101,7 +106,7 @@
     "redhat.telemetry.enabled": false,
     "workbench.editor.customLabels.patterns": {
         "**/page.tsx": "Page - ${dirname}",
-        "**/route.tsx": "Route - ${dirname}"
+        "**/route.tsx": "Route - ${dirname}",
     },
     "remote.autoForwardPortsSource": "hybrid",
     "terminal.integrated.tabs.location": "left",
@@ -110,6 +115,7 @@
     "crashReporting.enabled": "off",
     "gitlens.telemetry.enabled": false,
     "editor.minimap.maxColumn": 100,
+    "typescript.updateImportsOnPaste.enabled": true,
     "typescript.inlayHints.enumMemberValues.enabled": true,
     "typescript.tsserver.maxTsServerMemory": 2048,
     "typescript.format.semicolons": "insert",
@@ -119,10 +125,10 @@
         "[Tokyo Night]": {
             "rules": {
                 "*.mutable": {
-                    "fontStyle": "italic"
-                }
-            }
-        }
+                    "fontStyle": "italic",
+                },
+            },
+        },
     },
     "terminal.integrated.gpuAcceleration": "on",
     "typescript.preferences.useAliasesForRenames": false,
@@ -135,7 +141,7 @@
     "markdown-preview-enhanced.enablePreviewZenMode": true,
     "markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
     "markdown-preview-enhanced.previewTheme": "atom-light.css",
-    "javascript.inlayHints.parameterNames.enabled": "all",
+    "javascript.inlayHints.parameterNames.enabled": true,
     "javascript.inlayHints.parameterTypes.enabled": true,
     "javascript.inlayHints.functionLikeReturnTypes.enabled": true,
     "javascript.inlayHints.propertyDeclarationTypes.enabled": true,
@@ -148,47 +154,47 @@
     "dependi.python.enabled": false,
     "files.autoSave": "afterDelay",
     "[typescriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "workbench.editor.enablePreview": false,
     "[tailwindcss]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "[dockercompose]": {
         "editor.insertSpaces": true,
         "editor.tabSize": 2,
         "editor.autoIndent": "advanced",
-        "editor.defaultFormatter": "redhat.vscode-yaml"
+        "editor.defaultFormatter": "redhat.vscode-yaml",
     },
     "[github-actions-workflow]": {
-        "editor.defaultFormatter": "redhat.vscode-yaml"
+        "editor.defaultFormatter": "redhat.vscode-yaml",
     },
     "[typescript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "[javascript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "[json]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "[jsonc]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "[prisma]": {
-        "editor.defaultFormatter": "Prisma.prisma"
+        "editor.defaultFormatter": "Prisma.prisma",
     },
     "[python]": {
-        "editor.defaultFormatter": "ms-python.black-formatter"
+        "editor.defaultFormatter": "ms-python.black-formatter",
     },
     "[rust]": {
-        "editor.defaultFormatter": "rust-lang.rust-analyzer"
+        "editor.defaultFormatter": "rust-lang.rust-analyzer",
     },
     "[css]": {
-        "editor.defaultFormatter": "stylelint.vscode-stylelint"
+        "editor.defaultFormatter": "stylelint.vscode-stylelint",
     },
     "scm.diffDecorationsGutterPattern": {
-        "added": true
+        "added": true,
     },
     "gitlens.ai.model": "gitkraken",
     "gitlens.ai.gitkraken.model": "gemini:gemini-2.5-flash",
@@ -196,13 +202,16 @@
     "workbench.editor.editorActionsLocation": "hidden",
     "workbench.layoutControl.enabled": false,
     "workbench.editorAssociations": {
-        "*.svg": "default"
+        "*.svg": "default",
     },
     "window.autoDetectColorScheme": false,
     "workbench.panel.defaultLocation": "right",
+    "gitlens.views.commitDetails.files.compact": true,
+    "gitlens.views.commitDetails.files.icon": "type",
     "gitlens.views.commitDetails.files.layout": "list",
+    "gitlens.views.commitDetails.files.threshold": 5,
     "[javascriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
     },
     "yaml.disableSchemaDetection": [
         "**/.github/workflows/*.yml",
@@ -212,5 +221,5 @@
         "**/.forgejo/workflows/*.yml",
         "**/.forgejo/workflows/*.yaml"
     ],
-    "python.defaultInterpreterPath": "/opt/homebrew/bin/python3"
+    "python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
 }
