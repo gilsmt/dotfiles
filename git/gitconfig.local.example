@@ -1,0 +1,5 @@
+# Copy to ~/.gitconfig.local (gitignored via *.local) for machine-specific
+# identity, e.g. the SSH signing key generated on that machine:
+#
+# [user]
+#   signingkey = ~/.ssh/id_ed25519.pub
