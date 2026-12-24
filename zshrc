@@ -1,9 +1,10 @@
 # General environment
-CASE_SENSITIVE="true"
 if command -v cursor >/dev/null 2>&1; then
   export EDITOR='cursor -w'
 elif command -v code >/dev/null 2>&1; then
   export EDITOR='code -w'
+elif [ -x /Applications/Zed.app/Contents/MacOS/cli ]; then
+  export EDITOR='/Applications/Zed.app/Contents/MacOS/cli --wait'
 fi
 
 # Path management
@@ -20,10 +21,21 @@ path=(
 )
 export PATH
 
-# Package managers
+# NVM (add installed Node bin immediately; lazy-load nvm itself for fast shell startup)
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+if [ -d "$NVM_DIR/versions/node" ]; then
+  _nvm_default_bin=("$NVM_DIR"/versions/node/*/bin(NnOn[-1]))
+  [ -n "${_nvm_default_bin[1]}" ] && path=("${_nvm_default_bin[1]}" $path)
+  unset _nvm_default_bin
+fi
+nvm() {
+  unfunction nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  nvm "$@"
+}
+
+# Bun
 export BUN_INSTALL="$HOME/.bun"
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 

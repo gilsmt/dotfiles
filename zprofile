@@ -2,3 +2,12 @@
 if command -v pyenv &>/dev/null; then
   eval "$(pyenv init --path)"
 fi
+
+# Added by OrbStack: command-line tools and integration
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+
+# Ensure pipx / local bin is on PATH without duplicating entries.
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$PATH:$HOME/.local/bin" ;;
+esac
