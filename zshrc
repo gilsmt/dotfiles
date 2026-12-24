@@ -1,9 +1,5 @@
 # General environment
-if command -v cursor >/dev/null 2>&1; then
-  export EDITOR='cursor -w'
-elif command -v code >/dev/null 2>&1; then
-  export EDITOR='code -w'
-elif [ -x /Applications/Zed.app/Contents/MacOS/cli ]; then
+if [ -x /Applications/Zed.app/Contents/MacOS/cli ]; then
   export EDITOR='/Applications/Zed.app/Contents/MacOS/cli --wait'
 else
   export EDITOR='nano'
