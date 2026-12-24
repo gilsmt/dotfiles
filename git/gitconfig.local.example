@@ -1,5 +1,33 @@
-# Copy to ~/.gitconfig.local (gitignored via *.local) for machine-specific
-# identity, e.g. the SSH signing key generated on that machine:
+# Copy to ~/.gitconfig.local for per-machine overrides. The shared
+# git/gitconfig includes this file last, so values here win.
+# A missing ~/.gitconfig.local is fine (git ignores a missing include).
+#
+# SSH commit signing (opt-in; no signing key exists on this machine yet):
+#   ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
+#   # add ~/.ssh/id_ed25519.pub to GitHub under Settings > SSH and GPG keys,
+#   # and put the same key in ~/.ssh/allowed_signers (the shared config
+#   # already points gpg.ssh.allowedSignersFile there), e.g.:
+#   #   37253958+gilsmt@users.noreply.github.com namespaces="git" <pubkey>
+# Then uncomment:
 #
 # [user]
 #   signingkey = ~/.ssh/id_ed25519.pub
+# [commit]
+#   gpgsign = true
+# [tag]
+#   gpgSign = true
+#
+# GitHub credential helper via gh (opt-in; the system osxkeychain helper
+# is used by default). Only enable once `gh auth status` shows the
+# intended account as active:
+#
+# [credential "https://github.com"]
+#   helper =
+#   helper = !gh auth git-credential
+# [credential "https://gist.github.com"]
+#   helper =
+#   helper = !gh auth git-credential
+#
+# Tool-managed state written by `git config --global` (e.g.
+# coderabbit.machineId) belongs in the live ~/.gitconfig wrapper file,
+# not here and not in the shared repo config.

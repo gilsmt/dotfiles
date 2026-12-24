@@ -1,18 +1,31 @@
 [github]
   user = gilsmt
 
+[advice]
+  addEmptyPathspec = false
+
+[apply]
+  whitespace = nowarn
+
 [user]
-  name = Gilberto S
-  email = gsmt.dev@gmail.com
+  name = gilsmt
+  email = 37253958+gilsmt@users.noreply.github.com
 
 [gpg]
   format = ssh
 
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
+
+# Signing is opt-in per machine in ~/.gitconfig.local (see
+# git/gitconfig.local.example): no SSH signing key exists yet, and
+# gpgsign=true without one makes every commit fail.
 [commit]
-  gpgsign = true
+  gpgsign = false
 
 [tag]
-  gpgSign = true
+  gpgSign = false
+  sort = version:refname
 
 [color "diff"]
   meta = blue bold
@@ -41,15 +54,24 @@
   lol = log --graph --decorate --pretty=oneline --abbrev-commit
   lola = log --graph --decorate --pretty=oneline --abbrev-commit --all
   ls = ls-files
+  changed = "show --pretty=\"format:\" --name-only"
+  commend = commit -s --amend --no-edit
+  count = shortlog -sn
+  g = grep --break --heading --line-number
+  gi = grep --break --heading --line-number -i
+  please = push --force-with-lease
+  unshallow = fetch --prune --tags --unshallow
 
 [hub]
   protocol = https
 
 [core]
   pager = less -R
+  autocrlf = input
+  whitespace = trailing-space,space-before-tab
 
 [branch]
-	autosetuprebase = always
+  sort = -committerdate
 
 [help]
 	autocorrect = 1
@@ -57,13 +79,9 @@
 [init]
 	defaultBranch = main
 
-[credential "https://github.com"]
-	helper =
-	helper = !gh auth git-credential
-
-[credential "https://gist.github.com"]
-	helper =
-	helper = !gh auth git-credential
+# No credential helper override: the system config (/opt/homebrew/etc/gitconfig)
+# already provides osxkeychain. The gh helper is opt-in in ~/.gitconfig.local
+# (see git/gitconfig.local.example) once gh is authed as the right account.
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f
@@ -71,8 +89,40 @@
 	process = git-lfs filter-process
 	required = true
 
+[diff]
+  algorithm = histogram
+  colorMoved = plain
+  mnemonicPrefix = true
+  renames = true
+
+[fetch]
+  all = true
+  prune = true
+
+[grep]
+  extendRegexp = true
+  lineNumber = true
+
+[merge]
+  conflictStyle = zdiff3
+
+[push]
+  autoSetupRemote = true
+
 [pull]
-	rebase = false
+  ff = only
+
+[rebase]
+  autoSquash = true
+  autoStash = true
+  updateRefs = true
+
+[rerere]
+  autoUpdate = true
+  enabled = true
+
+[submodule]
+  fetchJobs = 4
 
 [include]
   path = ~/.gitconfig.local

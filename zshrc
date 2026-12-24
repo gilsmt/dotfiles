@@ -5,9 +5,11 @@ elif command -v code >/dev/null 2>&1; then
   export EDITOR='code -w'
 elif [ -x /Applications/Zed.app/Contents/MacOS/cli ]; then
   export EDITOR='/Applications/Zed.app/Contents/MacOS/cli --wait'
+else
+  export EDITOR='nano'
 fi
 
-# Path management
+# Path management (preserve entries from .zprofile and deduplicate)
 typeset -U path PATH
 path=(
   /opt/homebrew/opt/postgresql@18/bin

@@ -3,14 +3,22 @@ tap "douglance/tap"
 tap "nextdns/tap"
 tap "stripe/stripe-cli"
 tap "tw93/tap", trusted: { formulae: ["mole"] }
+# Cat syntax highlighting for large and small files
+brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
 # Statistics utility to count lines of code
 brew "cloc"
+# Load/unload environment variables based on $PWD
+brew "direnv"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -37,6 +45,8 @@ brew "poppler"
 brew "postgresql@18"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Static analysis and lint tool, for (ba)sh scripts
+brew "shellcheck"
 # SQLite extension providing 256-bit AES encryption
 brew "sqlcipher"
 # Display directories as trees (with optional color/HTML output)
