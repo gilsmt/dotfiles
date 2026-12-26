@@ -37,11 +37,6 @@ nvm() {
 export BUN_INSTALL="$HOME/.bun"
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# Restore shim precedence after other tools have changed PATH.
-if command -v pyenv &>/dev/null; then
-  eval "$(pyenv init - zsh)"
-fi
-
 # Aliases
 alias sys='fastfetch'
 alias ncu="bunx npm-check-updates@latest -i --format group"
