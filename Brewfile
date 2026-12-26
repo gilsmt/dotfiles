@@ -33,8 +33,6 @@ brew "imagemagick"
 brew "libpq"
 # Deep clean and optimize your Mac
 brew "mole"
-# Execute binaries from Python packages in isolated environments
-brew "pipx"
 # High-performance and real-time metrics displaying HTTP benchmarking tool
 brew "plow"
 # Fast, disk space efficient package manager
@@ -43,6 +41,8 @@ brew "pnpm"
 brew "poppler"
 # Object-relational database system
 brew "postgresql@18"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Static analysis and lint tool, for (ba)sh scripts
