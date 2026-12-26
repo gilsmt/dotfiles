@@ -1,0 +1,19 @@
+# dotfiles
+
+Personal configuration for macOS (Apple Silicon): shell, Git/SSH, editor, AI tooling, and everything installable via Homebrew.
+
+## Layout
+
+Repo paths mirror where they install — copy or symlink to taste:
+
+| Path                                                   | Installs to                                                                                    |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `zshrc`, `zprofile`                                    | `~/.zshrc`, `~/.zprofile` (Zed as `$EDITOR`, lazy-loaded nvm, Bun, `~/.local/bin` on PATH)     |
+| `Brewfile`                                             | taps, formulae, casks, editor extensions, and `uv` tools (`brew bundle`)                       |
+| `git/gitconfig`                                        | `~/.gitconfig` (includes per-machine `~/.gitconfig.local` — see `git/gitconfig.local.example`) |
+| `ssh/config`, `gh/config.yml`                          | `~/.ssh/config`, `~/.config/gh/config.yml`                                                     |
+| `.config/zed/`                                         | `~/.config/zed/` (settings, keymap, tasks)                                                     |
+| `.vscode/`, `extensions.json`                          | Cursor/VS Code user settings and extension list                                                |
+| `opencode.json`, `mcp.json`                            | ADE MCP server configs                                                                         |
+| `bin/git-line-history`                                 | `~/.local/bin/` (Zed task showing line history)                                                |
+| `.npmrc`, `.editorconfig`, `.stylua.toml`, `ruff.toml` | `~/`                                                                                           |
