@@ -38,6 +38,8 @@ brew "graphviz"
 brew "imagemagick"
 # Postgres C API library
 brew "libpq"
+# Index and search local agent conversation history
+brew "memex"
 # Deep clean and optimize
 brew "mole"
 # (GNU) replacement for the Pico text editor
