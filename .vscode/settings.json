@@ -110,7 +110,6 @@
     },
     "remote.autoForwardPortsSource": "hybrid",
     "terminal.integrated.tabs.location": "left",
-    "terminal.integrated.defaultProfile.windows": "Git Bash",
     "editor.renderFinalNewline": "dimmed",
     "crashReporting.enabled": "off",
     "gitlens.telemetry.enabled": false,
@@ -138,9 +137,6 @@
     "editor.inlineSuggest.suppressSuggestions": true,
     "cursor.general.gitGraphIndexing": "enabled",
     "cursor.cpp.enablePartialAccepts": true,
-    "markdown-preview-enhanced.enablePreviewZenMode": true,
-    "markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
-    "markdown-preview-enhanced.previewTheme": "atom-light.css",
     "javascript.inlayHints.parameterNames.enabled": true,
     "javascript.inlayHints.parameterTypes.enabled": true,
     "javascript.inlayHints.functionLikeReturnTypes.enabled": true,
@@ -185,7 +181,7 @@
         "editor.defaultFormatter": "Prisma.prisma",
     },
     "[python]": {
-        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.defaultFormatter": "charliermarsh.ruff",
     },
     "[rust]": {
         "editor.defaultFormatter": "rust-lang.rust-analyzer",

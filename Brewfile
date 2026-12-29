@@ -1,8 +1,11 @@
-tap "anomalyco/tap"
-tap "douglance/tap"
+tap "darrenburns/homebrew"
 tap "nextdns/tap"
-tap "stripe/stripe-cli"
+tap "anomalyco/tap"
 tap "tw93/tap", trusted: { formulae: ["mole"] }
+tap "trasta298/tap"
+
+# Search tool like grep, but optimized for programmers
+brew "ack"
 # Cat syntax highlighting for large and small files
 brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
@@ -11,6 +14,10 @@ brew "btop"
 brew "cloc"
 # Load/unload environment variables based on $PWD
 brew "direnv"
+# Perl lib for reading and writing EXIF metadata
+brew "exiftool"
+# Modern, maintained replacement for ls
+brew "eza"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
@@ -31,8 +38,12 @@ brew "graphviz"
 brew "imagemagick"
 # Postgres C API library
 brew "libpq"
-# Deep clean and optimize your Mac
+# Deep clean and optimize
 brew "mole"
+# (GNU) replacement for the Pico text editor
+brew "nano"
+# Manage multiple Node.js versions
+brew "nvm"
 # High-performance and real-time metrics displaying HTTP benchmarking tool
 brew "plow"
 # Fast, disk space efficient package manager
@@ -41,6 +52,8 @@ brew "pnpm"
 brew "poppler"
 # Object-relational database system
 brew "postgresql@18"
+# Protocol buffers (Google's data interchange format)
+brew "protobuf"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.15"
 # Search tool like grep and The Silver Searcher
@@ -51,24 +64,34 @@ brew "shellcheck"
 brew "sqlcipher"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Lookup tool for domain names and other internet resources
+brew "whois"
 # In terminal graphical metrics for your *nix system
 brew "zenith"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Code Mode across AI coding history, shell history, Git, and source code
-brew "douglance/tap/devsql", trusted: true
+# Zstandard is a real-time compression algorithm
+brew "zstd"
 # NextDNS DNS/53 to DoH Proxy
 brew "nextdns/tap/nextdns", trusted: true
-# Stripe CLI utility
-brew "stripe/stripe-cli/stripe", trusted: true
-# Write, edit, and chat about your code with AI
+# Git commit graph visualization in the terminal
+brew "trasta298/tap/keifu", trusted: true
+
+cask "antigravity"
+cask "chatgpt"
+cask "eqmac"
 cask "grok-build-app"
-# Local voice dictation
 cask "anomalyco/tap/hex", trusted: true
-vscode "anysphere.cpptools"
-vscode "anysphere.cursorpyright"
-vscode "anysphere.remote-containers"
-vscode "anysphere.remote-ssh"
+cask "loop"
+cask "orbstack"
+cask "darrenburns/homebrew/posting@beta", trusted: true
+cask "protonvpn"
+cask "raycast"
+cask "recordly"
+cask "rex-app"
+cask "tailscale-app"
+cask "zed"
+
 vscode "biomejs.biome"
 vscode "blazejkustra.react-compiler-marker"
 vscode "bradlc.vscode-tailwindcss"
@@ -116,12 +139,8 @@ vscode "yandeu.five-server"
 vscode "yo1dog.cursor-align"
 vscode "yoavbls.pretty-ts-errors"
 vscode "yzhang.markdown-all-in-one"
+
 uv "git-filter-repo"
 
-# Manually installed apps on the source machine, added for transfer
-# (not part of `brew bundle dump` output above):
-cask "cursor"
-cask "zed"
-cask "raycast"
-cask "orbstack"
-cask "tailscale"
+npm "@ahmd-sh/hntui"
+npm "@gilsmt/amulets"

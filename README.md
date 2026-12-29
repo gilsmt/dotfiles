@@ -13,7 +13,7 @@ Repo paths mirror where they install — copy or symlink to taste:
 | `git/gitconfig`                                        | `~/.gitconfig` (includes per-machine `~/.gitconfig.local` — see `git/gitconfig.local.example`) |
 | `ssh/config`, `gh/config.yml`                          | `~/.ssh/config`, `~/.config/gh/config.yml`                                                     |
 | `.config/zed/`                                         | `~/.config/zed/` (settings, keymap, tasks)                                                     |
-| `.vscode/`, `extensions.json`                          | Cursor/VS Code user settings and extension list                                                |
+| `.vscode/`                                             | Cursor/VS Code user settings (settings, keybindings)                                           |
 | `opencode.json`, `mcp.json`                            | ADE MCP server configs                                                                         |
 | `bin/git-line-history`                                 | `~/.local/bin/` (Zed task showing line history)                                                |
 | `.npmrc`, `.editorconfig`, `.stylua.toml`, `ruff.toml` | `~/`                                                                                           |
