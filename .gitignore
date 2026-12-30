@@ -1,7 +1,14 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # Local-only overrides / secret material
 *.local
 *.local.*
-!git/gitconfig.local.example
+.env*
+!*.local.example
+!*.local.sample
+!.env.example
+!.env.sample
+!.envrc
 secrets/
 
 # gh CLI OAuth token
@@ -10,21 +17,58 @@ hosts.yml
 # agent CLI credential stores
 auth.json
 credentials.json
+mcp-auth.json
+*oauth*.json
 
 # opencode service password
 service.json
 
 # API keys and private key material
 *api-key*
+*apikey*
+*api_key*
 *.pem
-id_rsa
-id_ed25519
+*.key
+*.p12
+*.pfx
+id_*
+
+# Other credential stores / SSH churn
+.netrc
+.pgpass
+.gnupg/
+known_hosts*
 
 # Runtime state
 *.log
 *.db
 *.sqlite
 *.sqlite3
+*-wal
+*-shm
+*-journal
+
+# Python (tests/__pycache__/ already exists in this repo)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Shell history (home-root peers of zshrc)
+.zsh_history
+.bash_history
+.zcompdump
+.python_history
+.lesshst
+.viminfo
+
+# Sync backups
+*.bak*
+*-backup*
+
+# Node (e.g. ~/.config/opencode/node_modules)
+node_modules/
 
 # OS
 .DS_Store
