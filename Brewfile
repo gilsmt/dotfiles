@@ -1,7 +1,7 @@
 tap "darrenburns/homebrew"
+tap "kitlangton/tap"
 tap "nextdns/tap"
 tap "anomalyco/tap"
-tap "tw93/tap", trusted: { formulae: ["mole"] }
 tap "trasta298/tap"
 
 # Search tool like grep, but optimized for programmers
@@ -44,8 +44,6 @@ brew "memex"
 brew "mole"
 # (GNU) replacement for the Pico text editor
 brew "nano"
-# Manage multiple Node.js versions
-brew "nvm"
 # High-performance and real-time metrics displaying HTTP benchmarking tool
 brew "plow"
 # Fast, disk space efficient package manager
@@ -72,8 +70,8 @@ brew "whois"
 brew "zenith"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Zstandard is a real-time compression algorithm
-brew "zstd"
+# Terminal UI for GitHub pull requests
+brew "kitlangton/tap/ghui", trusted: true
 # NextDNS DNS/53 to DoH Proxy
 brew "nextdns/tap/nextdns", trusted: true
 # Git commit graph visualization in the terminal

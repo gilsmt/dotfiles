@@ -9,11 +9,11 @@ Repo paths mirror where they install — copy or symlink to taste:
 | Path                                                   | Installs to                                                                                    |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | `zshrc`, `zprofile`                                    | `~/.zshrc`, `~/.zprofile` (Zed as `$EDITOR`, lazy-loaded nvm, Bun, `~/.local/bin` on PATH)     |
-| `Brewfile`                                             | taps, formulae, casks, editor extensions, and `uv` tools (`brew bundle`)                       |
+| `Brewfile`                                             | taps, formulae, casks, editor extensions, `uv` tools, and global `npm` packages (`brew bundle`) |
 | `git/gitconfig`                                        | `~/.gitconfig` (includes per-machine `~/.gitconfig.local` — see `git/gitconfig.local.example`) |
 | `ssh/config`, `gh/config.yml`                          | `~/.ssh/config`, `~/.config/gh/config.yml`                                                     |
 | `.config/zed/`                                         | `~/.config/zed/` (settings, keymap, tasks)                                                     |
 | `.vscode/`                                             | Cursor/VS Code user settings (settings, keybindings)                                           |
-| `opencode.json`, `mcp.json`                            | ADE MCP server configs                                                                         |
+| `mcp.json`                                             | ADE MCP server configs                                                                         |
 | `bin/git-line-history`                                 | `~/.local/bin/` (Zed task showing line history)                                                |
 | `.npmrc`, `.editorconfig`, `.stylua.toml`, `ruff.toml` | `~/`                                                                                           |

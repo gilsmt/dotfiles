@@ -28,12 +28,8 @@ if [ -d "$NVM_DIR/versions/node" ]; then
 fi
 nvm() {
   unfunction nvm
-  local nvm_sh="/opt/homebrew/opt/nvm/nvm.sh"
-  [ -s "$nvm_sh" ] || nvm_sh="$NVM_DIR/nvm.sh"
-  [ -s "$nvm_sh" ] && \. "$nvm_sh"
-  local nvm_completion="/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-  [ -s "$nvm_completion" ] || nvm_completion="$NVM_DIR/bash_completion"
-  [ -s "$nvm_completion" ] && \. "$nvm_completion"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
   nvm "$@"
 }
 
