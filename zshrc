@@ -40,3 +40,6 @@ export BUN_INSTALL="$HOME/.bun"
 # Aliases
 alias sys='fastfetch'
 alias ncu="bunx npm-check-updates@latest -i --format group"
+
+# Starship prompt (must stay last so it owns PROMPT)
+command -v starship >/dev/null && eval "$(starship init zsh)"

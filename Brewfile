@@ -62,6 +62,8 @@ brew "ripgrep"
 brew "shellcheck"
 # SQLite extension providing 256-bit AES encryption
 brew "sqlcipher"
+# Cross-shell prompt for astronauts
+brew "starship"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Lookup tool for domain names and other internet resources

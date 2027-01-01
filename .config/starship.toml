@@ -1,0 +1,12 @@
+# Starship prompt — https://starship.rs/config/
+
+add_newline = true
+
+format = "$directory$git_branch$git_status$nodejs$bun$python$cmd_duration$character"
+
+[git_branch]
+symbol = ""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[✗](bold red)"
